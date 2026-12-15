@@ -9,18 +9,18 @@
   <meta property="og:description" content="Independent games from Oregon. Cozy Farming is out now on the App Store.">
   <meta property="og:image" content="https://bsggaming.com/img/bsg-logo.jpg">
   <link rel="canonical" href="https://bsggaming.com/">
-  <link rel="icon" href="img/icon.png">
-  <link rel="apple-touch-icon" href="img/icon.png">
+  <link rel="icon" href="img/bsg-favicon.png">
+  <link rel="apple-touch-icon" href="img/bsg-mark-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #07060d;
-      --panel: #12101f;
-      --line: #2a2447;
-      --cyan: #23c8ff;
-      --violet: #a64dff;
+      --bg: #050308;
+      --panel: #110b1c;
+      --line: #2c1f45;
+      --cyan: #c084ff;
+      --violet: #7a2cff;
       --text: #e9e6ff;
       --muted: #a9a3c9;
       --glow: linear-gradient(90deg, var(--cyan), var(--violet));
@@ -48,22 +48,24 @@
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
-    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: .08em; text-decoration: none; color: var(--text); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: .08em; text-decoration: none; color: var(--text); }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; }
     .brand span { background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .nav-links { display: flex; gap: 22px; }
     .nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
     .nav a:hover { color: var(--text); }
-    @media (max-width: 640px) { .nav-links { gap: 14px; font-size: .92rem; } .nav-links .wide { display: none; } }
+    @media (max-width: 640px) { .nav-links { gap: 14px; font-size: .92rem; } .nav-links .wide { display: none; } .brand-text { display: none; } }
+    .brand-text { font-weight: 800; }
 
     /* ---------- Hero ---------- */
     .hero {
       position: relative; text-align: center;
       padding: 60px 20px 70px;
       background:
-        radial-gradient(60% 55% at 30% 40%, rgba(35, 200, 255, .16), transparent 70%),
-        radial-gradient(55% 50% at 72% 45%, rgba(166, 77, 255, .18), transparent 70%);
+        radial-gradient(60% 55% at 50% 38%, rgba(140, 60, 255, .22), transparent 70%),
+        radial-gradient(40% 40% at 50% 75%, rgba(190, 120, 255, .10), transparent 70%);
     }
-    .hero img { width: min(620px, 92vw); margin: 0 auto; mix-blend-mode: screen; }  /* the logo's black background melts into the page */
+    .hero img { width: min(480px, 88vw); margin: 0 auto; mix-blend-mode: screen; }  /* the logo's black background melts into the page */
     .hero h1 {
       margin: 8px 0 0; font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 800; letter-spacing: .02em;
     }
@@ -73,10 +75,10 @@
       padding: 13px 28px; border-radius: 999px;
       background: var(--glow); color: #fff; font-weight: 700; font-size: 1.05rem;
       text-decoration: none; letter-spacing: .02em;
-      box-shadow: 0 0 24px rgba(120, 110, 255, .45);
+      box-shadow: 0 0 24px rgba(140, 60, 255, .5);
       transition: transform .15s, box-shadow .15s;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(120, 110, 255, .7); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(160, 80, 255, .8); }
     .btn.ghost { background: transparent; border: 2px solid var(--line); box-shadow: none; color: var(--text); }
     .btn.ghost:hover { border-color: var(--violet); }
 
@@ -92,7 +94,7 @@
       display: grid; grid-template-columns: 1.15fr 1fr; gap: 0;
       background: #fff8e8; color: #3a2a1c;
       border-radius: 26px; overflow: hidden;
-      box-shadow: 0 0 0 2px var(--line), 0 0 40px rgba(35, 200, 255, .12);
+      box-shadow: 0 0 0 2px var(--line), 0 0 40px rgba(140, 60, 255, .18);
     }
     .game-art { position: relative; min-height: 280px; background: #9fd3f5; }
     .game-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
@@ -149,7 +151,7 @@
 <body>
 
   <nav class="nav">
-    <a class="brand" href="#top"><span>BSG</span> GAMING</a>
+    <a class="brand" href="#top"><img src="img/bsg-mark.jpg" alt="BSG Gaming"><b class="brand-text"><span>BSG</span> GAMING</b></a>
     <div class="nav-links">
       <a href="#games">Games</a>
       <a class="wide" href="#about">About</a>
@@ -159,7 +161,7 @@
   </nav>
 
   <header class="hero" id="top">
-    <img src="img/bsg-logo.jpg" alt="BSG Gaming">
+    <img src="img/bsg-logo.jpg" alt="BSG Gaming logo">
     <h1>Independent games, made in Oregon</h1>
     <p>BSG Gaming is a small studio making relaxing, feel-good games you can pick up anytime. No ads, no pay-to-win, just games.</p>
     <a class="btn" href="#games">See our games</a>
