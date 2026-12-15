@@ -3,321 +3,242 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cozy Farming — BSG Gaming LLC</title>
-  <meta name="description" content="Cozy Farming is a relaxing farming game for iPhone by BSG Gaming LLC. Grow crops, sell to Mabel, build a coop and barn, and go fishing. No ads, no in-app purchases.">
-  <meta property="og:title" content="Cozy Farming">
-  <meta property="og:description" content="A relaxing farming game for iPhone. No ads. No in-app purchases.">
-  <meta property="og:image" content="https://bsggaming.com/img/header.jpg">
+  <title>BSG Gaming LLC: independent games from Oregon</title>
+  <meta name="description" content="BSG Gaming LLC is an independent game studio in Oregon. Our first game, Cozy Farming, is out now on the App Store.">
+  <meta property="og:title" content="BSG Gaming">
+  <meta property="og:description" content="Independent games from Oregon. Cozy Farming is out now on the App Store.">
+  <meta property="og:image" content="https://bsggaming.com/img/bsg-logo.jpg">
+  <link rel="canonical" href="https://bsggaming.com/">
   <link rel="icon" href="img/icon.png">
   <link rel="apple-touch-icon" href="img/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --sky: #9fd3f5;
-      --grass: #7cc35a;
-      --grass-dark: #3f7d2e;
-      --soil: #6b4a2f;
-      --wood: #a8703f;
-      --cream: #fff8e8;
-      --sun: #ffd23f;
-      --barn: #d9443a;
-      --ink: #3a2a1c;
-      --card: #ffffff;
-      --shadow: 0 6px 0 rgba(58, 42, 28, 0.18);
+      --bg: #07060d;
+      --panel: #12101f;
+      --line: #2a2447;
+      --cyan: #23c8ff;
+      --violet: #a64dff;
+      --text: #e9e6ff;
+      --muted: #a9a3c9;
+      --glow: linear-gradient(90deg, var(--cyan), var(--violet));
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink);
-      background: var(--cream);
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
     }
-    h1, h2, h3, .btn, .nav a, .brand { font-family: "Fredoka", "Nunito", sans-serif; }
+    h1, h2, h3, .nav a, .brand, .btn { font-family: "Exo 2", "Nunito", sans-serif; }
     img { max-width: 100%; display: block; }
-    a { color: var(--grass-dark); }
+    a { color: var(--cyan); }
 
     /* ---------- Nav ---------- */
     .nav {
       position: sticky; top: 0; z-index: 50;
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 10px 20px;
-      background: rgba(255, 248, 232, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 3px solid #f0e0bd;
+      gap: 12px; padding: 12px 22px;
+      background: rgba(7, 6, 13, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--ink); }
-    .brand img { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 2px 0 rgba(0,0,0,.15); }
-    .nav-links { display: flex; gap: 18px; }
-    .nav a { text-decoration: none; color: var(--ink); font-weight: 500; }
-    .nav a:hover { color: var(--grass-dark); }
-    @media (max-width: 640px) { .nav-links { display: none; } }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: .08em; text-decoration: none; color: var(--text); }
+    .brand span { background: var(--glow); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .nav-links { display: flex; gap: 22px; }
+    .nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+    .nav a:hover { color: var(--text); }
+    @media (max-width: 640px) { .nav-links { gap: 14px; font-size: .92rem; } .nav-links .wide { display: none; } }
 
     /* ---------- Hero ---------- */
     .hero {
-      position: relative;
-      background: var(--sky);
+      position: relative; text-align: center;
+      padding: 60px 20px 70px;
+      background:
+        radial-gradient(60% 55% at 30% 40%, rgba(35, 200, 255, .16), transparent 70%),
+        radial-gradient(55% 50% at 72% 45%, rgba(166, 77, 255, .18), transparent 70%);
     }
-    .hero-art {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 78vh;
-      object-fit: cover;
-      object-position: center 40%;
+    .hero img { width: min(620px, 92vw); margin: 0 auto; mix-blend-mode: screen; }  /* the logo's black background melts into the page */
+    .hero h1 {
+      margin: 8px 0 0; font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 800; letter-spacing: .02em;
     }
-    .hero-card {
-      position: relative;
-      max-width: 640px;
-      margin: -70px auto 0;
-      padding: 28px 26px 30px;
-      background: var(--card);
-      border: 4px solid var(--ink);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      text-align: center;
-      z-index: 2;
-    }
-    .hero-card .icon {
-      width: 88px; height: 88px; border-radius: 22px;
-      margin: -74px auto 12px;
-      border: 4px solid var(--ink);
-      box-shadow: var(--shadow);
-      background: #fff;
-    }
-    @media (max-width: 640px) {
-      .hero-art { aspect-ratio: 4 / 3; object-position: center 30%; }
-      .hero-card { margin: -28px 12px 0; padding: 22px 18px 24px; }
-      .hero-card .icon { width: 72px; height: 72px; margin-top: -58px; }
-    }
-    .hero-card h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 1.1; }
-    .hero-card p { margin: 10px 0 0; font-size: 1.1rem; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
-    .pill {
-      font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .95rem;
-      padding: 6px 14px; border-radius: 999px;
-      background: #eaf6e1; color: var(--grass-dark); border: 2px solid #cfe9bf;
-    }
+    .hero p { margin: 10px auto 0; max-width: 560px; font-size: 1.12rem; color: var(--muted); }
     .btn {
-      display: inline-block; margin-top: 20px;
-      padding: 14px 28px; border-radius: 999px;
-      background: var(--grass); color: #fff; font-weight: 600; font-size: 1.15rem;
-      text-decoration: none; border: 3px solid var(--ink);
-      box-shadow: 0 5px 0 var(--ink);
-      transition: transform .1s, box-shadow .1s;
+      display: inline-block; margin-top: 26px;
+      padding: 13px 28px; border-radius: 999px;
+      background: var(--glow); color: #fff; font-weight: 700; font-size: 1.05rem;
+      text-decoration: none; letter-spacing: .02em;
+      box-shadow: 0 0 24px rgba(120, 110, 255, .45);
+      transition: transform .15s, box-shadow .15s;
     }
-    .btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--ink); }
-    .btn .small { display: block; font-size: .78rem; font-weight: 500; opacity: .9; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(120, 110, 255, .7); }
+    .btn.ghost { background: transparent; border: 2px solid var(--line); box-shadow: none; color: var(--text); }
+    .btn.ghost:hover { border-color: var(--violet); }
 
     /* ---------- Sections ---------- */
     section { padding: 70px 20px; }
-    .wrap { max-width: 1080px; margin: 0 auto; }
-    .section-title { text-align: center; margin: 0 0 8px; font-size: clamp(1.9rem, 5vw, 2.6rem); }
-    .section-sub { text-align: center; margin: 0 auto 36px; max-width: 560px; font-size: 1.08rem; color: #6b5a48; }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    .section-title { margin: 0 0 6px; text-align: center; font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 800; }
+    .section-sub { margin: 0 auto 34px; max-width: 560px; text-align: center; color: var(--muted); font-size: 1.06rem; }
+    .rule { height: 2px; max-width: 120px; margin: 0 auto 14px; background: var(--glow); border-radius: 2px; }
 
-    /* ---------- Features ---------- */
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
-    .feature {
-      background: var(--card); border: 3px solid var(--ink); border-radius: 22px;
-      padding: 22px 20px 20px; box-shadow: var(--shadow); text-align: center;
+    /* ---------- Games ---------- */
+    .game {
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 0;
+      background: #fff8e8; color: #3a2a1c;
+      border-radius: 26px; overflow: hidden;
+      box-shadow: 0 0 0 2px var(--line), 0 0 40px rgba(35, 200, 255, .12);
     }
-    .feature img { height: 110px; width: auto; margin: 0 auto 8px; object-fit: contain; }
-    .feature h3 { margin: 6px 0 6px; font-size: 1.35rem; }
-    .feature p { margin: 0; color: #6b5a48; }
-    .feature:nth-child(1) { background: #f0fae9; }
-    .feature:nth-child(2) { background: #fff0ec; }
-    .feature:nth-child(3) { background: #fff8dd; }
-    .feature:nth-child(4) { background: #eaf5ff; }
+    .game-art { position: relative; min-height: 280px; background: #9fd3f5; }
+    .game-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .game-info { padding: 30px 30px 32px; }
+    .game-head { display: flex; align-items: center; gap: 14px; }
+    .game-head img { width: 64px; height: 64px; border-radius: 16px; border: 3px solid #3a2a1c; }
+    .game-info h3 { margin: 0; font-family: "Fredoka", sans-serif; font-size: 1.9rem; line-height: 1.1; }
+    .tag { display: inline-block; margin-top: 4px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .85rem;
+           padding: 3px 10px; border-radius: 999px; background: #3f7d2e; color: #fff; }
+    .game-info p { margin: 14px 0 0; font-size: 1.05rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .9rem; padding: 5px 12px; border-radius: 999px;
+            background: #eaf6e1; color: #3f7d2e; border: 2px solid #cfe9bf; }
+    .game-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .game .btn { margin-top: 0; font-family: "Fredoka", sans-serif; }
+    .game .btn.store { background: #111; box-shadow: 0 4px 0 #3a2a1c; }
+    .game .btn.more { background: #7cc35a; box-shadow: 0 4px 0 #3a2a1c; border: 0; color: #fff; }
+    .game .btn small { display: block; font-size: .75rem; font-weight: 500; opacity: .85; }
+    @media (max-width: 760px) {
+      .game { grid-template-columns: 1fr; }
+      .game-art { min-height: 0; aspect-ratio: 16 / 9; }
+      .game-info { padding: 24px 20px 26px; }
+    }
+    .soon {
+      margin-top: 22px; padding: 26px; text-align: center;
+      border: 2px dashed var(--line); border-radius: 22px; color: var(--muted);
+    }
+    .soon strong { color: var(--text); font-family: "Exo 2", sans-serif; font-size: 1.15rem; }
 
-    /* ---------- Screenshots ---------- */
-    .shots-section { background: linear-gradient(180deg, #e7f6dd 0%, #d4efc3 100%); border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink); }
-    .shots {
-      display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
-      padding: 8px 4px 22px; justify-content: safe center;
-      -webkit-overflow-scrolling: touch;
-    }
-    .shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: center; }
-    .shots img {
-      width: 230px; border-radius: 26px; border: 4px solid var(--ink);
-      box-shadow: var(--shadow); cursor: zoom-in; transition: transform .15s;
-    }
-    .shots img:hover { transform: translateY(-4px) rotate(-1deg); }
-    .swipe-hint { text-align: center; font-size: .9rem; color: #4d6b3e; margin-top: 4px; }
-    @media (min-width: 1040px) { .swipe-hint { display: none; } }
+    /* ---------- About ---------- */
+    .about { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .value { padding: 22px; border-radius: 18px; background: var(--bg); border: 1px solid var(--line); }
+    .value h3 { margin: 0 0 6px; font-size: 1.15rem; }
+    .value p { margin: 0; color: var(--muted); }
+    .value .icon { font-size: 1.6rem; }
 
-    /* Lightbox */
-    .lightbox {
-      position: fixed; inset: 0; z-index: 100; display: none;
-      align-items: center; justify-content: center;
-      background: rgba(30, 22, 14, 0.85); padding: 20px; cursor: zoom-out;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-height: 92vh; width: auto; border-radius: 24px; border: 4px solid #fff; }
-
-    /* ---------- Characters ---------- */
-    .cast { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
-    .cast-card {
-      background: var(--card); border: 3px solid var(--ink); border-radius: 20px;
-      padding: 16px 10px 12px; text-align: center; box-shadow: var(--shadow);
-    }
-    .cast-card img { height: 120px; width: auto; margin: 0 auto; object-fit: contain; transition: transform .2s; }
-    .cast-card:hover img { transform: translateY(-6px) scale(1.05); }
-    .cast-card strong { display: block; margin-top: 8px; font-family: "Fredoka", sans-serif; font-size: 1.15rem; font-weight: 600; }
-
-    .critters {
-      display: flex; justify-content: center; align-items: flex-end; flex-wrap: wrap;
-      gap: 10px 26px; margin-top: 36px;
-    }
-    .critters img { height: 84px; width: auto; animation: bob 2.6s ease-in-out infinite; }
-    .critters img:nth-child(2) { animation-delay: .3s; }
-    .critters img:nth-child(3) { animation-delay: .6s; }
-    .critters img:nth-child(4) { animation-delay: .9s; }
-    .critters img:nth-child(5) { animation-delay: 1.2s; }
-    .critters img:nth-child(6) { animation-delay: 1.5s; }
-    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-    @media (prefers-reduced-motion: reduce) { .critters img { animation: none; } }
-
-    /* ---------- Info cards ---------- */
-    .info-section { background: #fbefd5; border-top: 4px solid var(--ink); }
-    .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
-    .info .card {
-      background: var(--card); border: 3px solid var(--ink); border-radius: 22px;
-      padding: 24px; box-shadow: var(--shadow);
-    }
-    .info h2 { margin: 0 0 10px; font-size: 1.6rem; }
-    .info p { margin: 0 0 10px; }
+    /* ---------- Support & privacy ---------- */
+    .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { padding: 26px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line); scroll-margin-top: 80px; }
+    .card h2 { margin: 0 0 10px; font-size: 1.5rem; }
+    .card h3 { margin: 16px 0 6px; font-size: 1.05rem; color: var(--text); }
+    .card p { margin: 0 0 10px; color: var(--muted); }
+    .card p strong { color: var(--text); }
     .mail { font-weight: 700; font-size: 1.1rem; }
 
-    /* ---------- Studio ---------- */
-    .studio {
-      background: #000; color: #d9d4ff; text-align: center;
-      border-top: 4px solid var(--ink); padding: 40px 20px 46px;
-    }
-    .studio img { width: min(420px, 85vw); margin: 0 auto; }
-    .studio p { margin: 10px auto 0; max-width: 520px; font-size: 1.05rem; }
-    .studio strong { color: #fff; }
-
-    /* ---------- Footer ---------- */
     footer {
-      background: var(--grass-dark); color: #f1fbe9; text-align: center;
-      padding: 28px 20px 34px; font-size: .95rem;
+      text-align: center; padding: 26px 20px 34px; color: var(--muted); font-size: .92rem;
+      border-top: 1px solid var(--line);
     }
-    footer a { color: #fff; }
-    .fence {
-      height: 26px;
-      background:
-        repeating-linear-gradient(90deg, var(--wood) 0 10px, transparent 10px 34px) top / 100% 26px no-repeat,
-        linear-gradient(transparent 7px, var(--wood) 7px 11px, transparent 11px 16px, var(--wood) 16px 20px, transparent 20px);
-      background-color: var(--grass);
-    }
+    footer a { color: var(--text); }
   </style>
 </head>
 <body>
 
   <nav class="nav">
-    <a class="brand" href="#top"><img src="img/icon.png" alt="">Cozy Farming</a>
+    <a class="brand" href="#top"><span>BSG</span> GAMING</a>
     <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#screenshots">Screenshots</a>
-      <a href="#villagers">Villagers</a>
+      <a href="#games">Games</a>
+      <a class="wide" href="#about">About</a>
       <a href="#support">Support</a>
       <a href="#privacy">Privacy</a>
     </div>
   </nav>
 
   <header class="hero" id="top">
-    <img class="hero-art" src="img/header.jpg" alt="Cozy Farming: a sunny farm with a house, red barn, crops, a pond, cows and chickens">
-    <div class="hero-card">
-      <img class="icon" src="img/icon.png" alt="Cozy Farming app icon">
-      <h1>Cozy Farming</h1>
-      <p>A relaxing farming game for iPhone. Walk your farmer around, plant crops, raise animals, and make your farm your own.</p>
-      <div class="pills">
-        <span class="pill">🚫 No ads</span>
-        <span class="pill">💛 No in-app purchases</span>
-        <span class="pill">📱 iPhone</span>
-      </div>
-      <a class="btn" href="#screenshots">See the game<span class="small">Coming soon to the App Store</span></a>
-    </div>
+    <img src="img/bsg-logo.jpg" alt="BSG Gaming">
+    <h1>Independent games, made in Oregon</h1>
+    <p>BSG Gaming is a small studio making relaxing, feel-good games you can pick up anytime. No ads, no pay-to-win, just games.</p>
+    <a class="btn" href="#games">See our games</a>
   </header>
 
-  <section id="features">
+  <section id="games">
     <div class="wrap">
-      <h2 class="section-title">Life on the farm</h2>
-      <p class="section-sub">No timers nagging you and nothing to buy. Just you, your farm, and a whole lot of crops.</p>
-      <div class="features">
-        <div class="feature">
-          <img src="img/farmer_down_0.png" alt="The farmer">
-          <h3>Grow your farm</h3>
-          <p>Walk your farmer around, till the soil, and plant crops wherever you like.</p>
+      <div class="rule"></div>
+      <h2 class="section-title">Our games</h2>
+      <p class="section-sub">Our first game is out now on the App Store.</p>
+
+      <article class="game">
+        <div class="game-art">
+          <img src="img/header.jpg" alt="Cozy Farming: a sunny farm with a house, red barn, crops, a pond, cows and chickens">
         </div>
-        <div class="feature">
-          <img src="img/mabel.png" alt="Mabel the shopkeeper">
-          <h3>Sell to Mabel</h3>
-          <p>Bring your harvest to Mabel's shop and earn coins to grow even bigger.</p>
+        <div class="game-info">
+          <div class="game-head">
+            <img src="img/icon.png" alt="Cozy Farming app icon">
+            <div>
+              <h3>Cozy Farming</h3>
+              <span class="tag">Out now on iPhone</span>
+            </div>
+          </div>
+          <p>A relaxing farming game. Walk your farmer around, plant crops, sell to Mabel, raise chickens and cows, and go fishing.</p>
+          <div class="pills">
+            <span class="pill">🚫 No ads</span>
+            <span class="pill">💛 No in-app purchases</span>
+            <span class="pill">$2.99</span>
+          </div>
+          <div class="game-buttons">
+            <a class="btn store" href="https://apps.apple.com/us/app/cozy-farming/id6846719902">Download on the App Store<small>One-time purchase</small></a>
+            <a class="btn more" href="cozy-farming/">Learn more<small>Screenshots &amp; villagers</small></a>
+          </div>
         </div>
-        <div class="feature">
-          <img src="img/hen_brown.png" alt="A brown hen">
-          <h3>Build a coop &amp; barn</h3>
-          <p>Raise chickens and cows and fill your farm with friendly animals.</p>
+      </article>
+
+      <div class="soon">
+        <strong>More on the way</strong><br>
+        We're working on more updates and new games. Check back soon.
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="rule"></div>
+      <h2 class="section-title">About the studio</h2>
+      <p class="section-sub">BSG Gaming LLC is an independent game studio based in Oregon, USA.</p>
+      <div class="values">
+        <div class="value">
+          <div class="icon">🎮</div>
+          <h3>Pay once, play forever</h3>
+          <p>Our games are a single purchase. No ads, no subscriptions, and nothing to buy inside the game.</p>
         </div>
-        <div class="feature">
-          <img src="img/rosie.png" alt="Rosie with a fishing rod">
-          <h3>Go fishing</h3>
-          <p>Cast a line and try to catch all 7 kinds of fish.</p>
+        <div class="value">
+          <div class="icon">🌱</div>
+          <h3>Made to unwind</h3>
+          <p>Relaxing games you can play for five minutes or an hour, with no timers nagging you.</p>
+        </div>
+        <div class="value">
+          <div class="icon">🔒</div>
+          <h3>Your data stays yours</h3>
+          <p>We don't collect, sell, or share personal information. Ever.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="screenshots" class="shots-section">
-    <div class="wrap">
-      <h2 class="section-title">Take a look</h2>
-      <p class="section-sub">Tap a screenshot to see it bigger.</p>
-      <div class="shots">
-        <figure><img src="img/shot1.jpg" alt="Grow your own farm" loading="lazy"></figure>
-        <figure><img src="img/shot2.jpg" alt="Sell to Mabel" loading="lazy"></figure>
-        <figure><img src="img/shot3.jpg" alt="Build a coop and barn" loading="lazy"></figure>
-        <figure><img src="img/shot4.jpg" alt="Catch 7 kinds of fish" loading="lazy"></figure>
-      </div>
-      <p class="swipe-hint">← Swipe for more →</p>
-    </div>
-  </section>
-
-  <section id="villagers">
-    <div class="wrap">
-      <h2 class="section-title">Meet the neighbors</h2>
-      <p class="section-sub">Your farm isn't lonely. Say hi to the folks (and critters) who live nearby.</p>
-      <div class="cast">
-        <div class="cast-card"><img src="img/mabel.png" alt="Mabel"><strong>Mabel</strong></div>
-        <div class="cast-card"><img src="img/rosie.png" alt="Rosie"><strong>Rosie</strong></div>
-        <div class="cast-card"><img src="img/bram.png" alt="Bram"><strong>Bram</strong></div>
-        <div class="cast-card"><img src="img/pip.png" alt="Pip"><strong>Pip</strong></div>
-        <div class="cast-card"><img src="img/oakley.png" alt="Oakley"><strong>Oakley</strong></div>
-      </div>
-      <div class="critters" aria-label="Farm animals">
-        <img src="img/dog_stand.png" alt="Dog">
-        <img src="img/cat_stand.png" alt="Cat">
-        <img src="img/hen_brown.png" alt="Brown hen">
-        <img src="img/chick.png" alt="Chick">
-        <img src="img/hen_white.png" alt="White hen">
-        <img src="img/cow.png" alt="Cow">
-      </div>
-    </div>
-  </section>
-
-  <section class="info-section">
+  <section>
     <div class="wrap info">
       <div class="card" id="support">
         <h2>Support</h2>
-        <p>Questions, bug reports, or ideas for the farm? We'd love to hear from you.</p>
+        <p>Questions, bug reports, or ideas for one of our games? We'd love to hear from you.</p>
         <p class="mail">✉️ <a href="mailto:bryan@bsggaming.com">bryan@bsggaming.com</a></p>
       </div>
       <div class="card" id="privacy">
         <h2>Privacy policy</h2>
-        <p>Cozy Farming does not collect, sell, or share any personal information.</p>
+        <p>BSG Gaming LLC's games do not collect, sell, or share any personal information.</p>
+        <h3>Cozy Farming</h3>
         <p><strong>Game saves:</strong> Your game progress is saved on your device. If you're signed in to iCloud, your progress is also synced to your own private iCloud account through Apple, so you can continue on another device. BSG Gaming LLC cannot see or access your iCloud data. You can turn this off anytime in your device's iCloud settings.</p>
         <p>If you contact us by email, we use your message only to respond to you.</p>
         <p>Questions about privacy can be sent to <a href="mailto:bryan@bsggaming.com">bryan@bsggaming.com</a>.</p>
@@ -325,34 +246,9 @@
     </div>
   </section>
 
-  <section class="studio">
-    <div class="wrap">
-      <img src="img/bsg-logo.jpg" alt="BSG Gaming logo">
-      <p>Cozy Farming is made by <strong>BSG Gaming LLC</strong>, an independent game studio in Oregon.</p>
-    </div>
-  </section>
-
-  <div class="fence" aria-hidden="true"></div>
   <footer>
-    © 2026 BSG Gaming LLC · Oregon, USA · <a href="#privacy">Privacy</a> · <a href="#support">Support</a>
+    © 2026 BSG Gaming LLC · Oregon, USA · <a href="cozy-farming/">Cozy Farming</a> · <a href="#support">Support</a> · <a href="#privacy">Privacy</a>
   </footer>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot preview">
-    <img id="lightbox-img" src="" alt="">
-  </div>
-
-  <script>
-    const box = document.getElementById("lightbox");
-    const boxImg = document.getElementById("lightbox-img");
-    document.querySelectorAll(".shots img").forEach(img => {
-      img.addEventListener("click", () => {
-        boxImg.src = img.src;
-        boxImg.alt = img.alt;
-        box.classList.add("open");
-      });
-    });
-    box.addEventListener("click", () => box.classList.remove("open"));
-    document.addEventListener("keydown", e => { if (e.key === "Escape") box.classList.remove("open"); });
-  </script>
 </body>
 </html>
