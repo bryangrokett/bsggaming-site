@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BSG Gaming LLC: independent games from Oregon</title>
-  <meta name="description" content="BSG Gaming LLC is an independent game studio in Oregon. Our first game, Cozy Farming, is out now on the App Store.">
+  <title>BSG Gaming LLC | Independent games and apps from Oregon</title>
+  <meta name="description" content="Explore Cozy Farming and Can I Afford It?, an iPhone paycheck planner from BSG Gaming LLC, an independent studio in Oregon.">
   <meta property="og:title" content="BSG Gaming">
-  <meta property="og:description" content="Independent games from Oregon. Cozy Farming is out now on the App Store.">
+  <meta property="og:description" content="Independent games and apps from Oregon. Discover Cozy Farming and preview Can I Afford It? for iPhone.">
   <meta property="og:image" content="https://bsggaming.com/img/bsg-logo-v2.jpg">
   <link rel="canonical" href="https://bsggaming.com/">
   <link rel="icon" href="img/bsg-favicon.png">
@@ -124,6 +124,33 @@
     }
     .soon strong { color: var(--text); font-family: "Exo 2", sans-serif; font-size: 1.15rem; }
 
+    /* ---------- Apps ---------- */
+    #games, #apps, #about { scroll-margin-top: 60px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:0 12px; justify-content:center; }
+    #apps { padding-top:0; }
+    .app-panel {
+      display:flex; align-items:center; gap:clamp(20px,5vw,58px); padding:clamp(23px,5vw,52px);
+      background:radial-gradient(ellipse at top left,#166654,transparent 64%),#073832;
+      border-radius:26px; box-shadow:0 0 0 2px var(--line),0 0 40px #7a2cff20;
+      color:#f6fffc; margin-top:28px;
+    }
+    .app-panel img { width:clamp(98px,17vw,180px); height:auto; border-radius:23%; box-shadow:0 14px 30px #001f1d66; }
+    .app-panel h3 { font-size:clamp(1.8rem,4vw,2.55rem); margin:4px 0 10px; line-height:1.15; }
+    .app-panel p { max-width:56ch; font-size:1.08rem; margin:0; }
+    .app-panel strong { color:#c5f78c; }
+    .app-links { display:flex; flex-wrap:wrap; align-items:center; gap:15px 23px; margin-top:23px; }
+    .app-links a { color:#ebfff7; text-underline-offset:4px; font-weight:700; }
+    .app-links .btn { color:#093c35; background:#c5f78c; margin:0; padding:11px 23px; box-shadow:none; }
+    @media (max-width:640px) {
+      .app-panel { flex-direction:column; align-items:flex-start; }
+      .app-panel img { width:84px; }
+      .hero-actions .btn { padding:11px 16px; font-size:.96rem; }
+      .nav { padding-inline:14px; }
+      .nav-links { gap:clamp(9px,3vw,14px); }
+      .wrap.info { grid-template-columns:minmax(0,1fr); }
+      .card a { overflow-wrap:anywhere; }
+    }
+
     /* ---------- About ---------- */
     .about { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
@@ -154,6 +181,7 @@
     <a class="brand" href="#top"><img src="img/bsg-mark.jpg" alt="BSG Gaming"><b class="brand-text"><span>BSG</span> GAMING</b></a>
     <div class="nav-links">
       <a href="#games">Games</a>
+      <a href="#apps">Apps</a>
       <a class="wide" href="#about">About</a>
       <a href="#support">Support</a>
       <a href="#privacy">Privacy</a>
@@ -162,9 +190,12 @@
 
   <header class="hero" id="top">
     <img src="img/bsg-logo-v2.jpg" alt="BSG Gaming logo">
-    <h1>Independent games, made in Oregon</h1>
-    <p>BSG Gaming is a small studio making relaxing, feel-good games you can pick up anytime. No ads, no pay-to-win, just games.</p>
-    <a class="btn" href="#games">See our games</a>
+    <h1>Independent games and apps, made in Oregon</h1>
+    <p>We make relaxing games and practical iPhone apps. Take a break with Cozy Farming or plan your next purchase with Can I Afford It?</p>
+    <div class="hero-actions">
+      <a class="btn" href="#games">See our games</a>
+      <a class="btn ghost" href="#apps">Explore apps</a>
+    </div>
   </header>
 
   <section id="games">
@@ -205,11 +236,31 @@
     </div>
   </section>
 
+  <section id="apps" aria-labelledby="apps-title">
+    <div class="wrap">
+      <div class="rule"></div>
+      <h2 id="apps-title" class="section-title">Our apps</h2>
+      <article class="app-panel">
+        <img src="afford/images/icon.png" width="256" height="256" alt="" loading="lazy">
+        <div>
+          <strong>Coming to iPhone</strong>
+          <h3>Can I Afford It?</h3>
+          <p>See what you can spend before payday after setting aside bills, essentials and a cushion. Check a price today or find a payday when it could fit.</p>
+          <div class="app-links">
+            <a class="btn" href="afford/">Explore the app</a>
+            <a href="afford/support.html">Support</a>
+            <a href="afford/privacy.html">Privacy policy</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section id="about" class="about">
     <div class="wrap">
       <div class="rule"></div>
       <h2 class="section-title">About the studio</h2>
-      <p class="section-sub">BSG Gaming LLC is an independent game studio based in Oregon, USA.</p>
+      <p class="section-sub">BSG Gaming LLC is an independent game and app studio based in Oregon, USA.</p>
       <div class="values">
         <div class="value">
           <div class="icon">🎮</div>
@@ -224,7 +275,7 @@
         <div class="value">
           <div class="icon">🔒</div>
           <h3>Your data stays yours</h3>
-          <p>We don't collect, sell, or share personal information. Ever.</p>
+          <p>Your game saves and budget stay under your control. See the privacy information for each product below.</p>
         </div>
       </div>
     </div>
@@ -234,13 +285,16 @@
     <div class="wrap info">
       <div class="card" id="support">
         <h2>Support</h2>
-        <p>Questions, bug reports, or ideas for one of our games? We'd love to hear from you.</p>
+        <p>Questions, bug reports, or ideas? We’d love to hear from you.</p>
+        <p><a href="afford/support.html">Can I Afford It? support</a></p>
         <p class="mail">✉️ <a href="mailto:bryan@bsggaming.com">bryan@bsggaming.com</a></p>
       </div>
       <div class="card" id="privacy">
         <h2>Privacy policy</h2>
-        <p>BSG Gaming LLC's games do not collect, sell, or share any personal information.</p>
+        <h3>Can I Afford It?</h3>
+        <p><a href="afford/privacy.html">Read the app’s privacy policy</a> for details about your plan, the widget and optional bank sync.</p>
         <h3>Cozy Farming</h3>
+        <p>BSG Gaming LLC's games do not collect, sell, or share any personal information.</p>
         <p><strong>Game saves:</strong> Your game progress is saved on your device. If you're signed in to iCloud, your progress is also synced to your own private iCloud account through Apple, so you can continue on another device. BSG Gaming LLC cannot see or access your iCloud data. You can turn this off anytime in your device's iCloud settings.</p>
         <p>If you contact us by email, we use your message only to respond to you.</p>
         <p>Questions about privacy can be sent to <a href="mailto:bryan@bsggaming.com">bryan@bsggaming.com</a>.</p>
@@ -249,7 +303,7 @@
   </section>
 
   <footer>
-    © 2026 BSG Gaming LLC · Oregon, USA · <a href="cozy-farming/">Cozy Farming</a> · <a href="#support">Support</a> · <a href="#privacy">Privacy</a>
+    © 2026 BSG Gaming LLC · Oregon, USA · <a href="cozy-farming/">Cozy Farming</a> · <a href="afford/">Can I Afford It?</a> · <a href="#support">Support</a> · <a href="#privacy">Privacy</a>
   </footer>
 
 </body>
